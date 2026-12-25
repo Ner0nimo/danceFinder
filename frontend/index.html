@@ -27,8 +27,43 @@
                 >
                 <button id="search-button" type="button">Suchen</button>
             </section>
+            <section id="manual-section">
+                <h2>Manuelle Eingabe</h2>
+                <div class="input-row">
+                    <label for="bpm-input">BPM:</label>
+                    <input
+                        type="number"
+                        id="bpm-input"
+                        placeholder="z.B. 128"
+                        min="20"
+                        max="300"
+                        value="128"
+                    >
+                </div>
+                <div class="input-row">
+                    <label for="ts-num-input">Takt:</label>
+                    <input
+                        type="number"
+                        id="ts-num-input"
+                        min="1"
+                        max="32"
+                        value="4"
+                        class="ts-input"
+                    >
+                    <span class="ts-separator">/</span>
+                    <input
+                        type="number"
+                        id="ts-den-input"
+                        min="1"
+                        max="32"
+                        value="4"
+                        class="ts-input"
+                    >
+                </div>
+                <button id="match-button" type="button">Tanzstil finden</button>
+            </section>
             <section id="results-section" hidden>
-                <h2>Ergebnisse</h2>
+                <h2>Empfohlene Tanzstile</h2>
                 <ul id="results-list"></ul>
             </section>
             <section id="detail-section" hidden>
@@ -36,7 +71,7 @@
             </section>
         </main>
         <footer>
-            <p>Dance-Finder &mdash; Phase 0 (Fundament)</p>
+            <p>Dance-Finder &mdash; Phase 1 (MVP)</p>
         </footer>
     </div>
     <script src="/static/app.js"></script>
