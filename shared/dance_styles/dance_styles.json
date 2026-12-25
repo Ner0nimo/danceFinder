@@ -1,0 +1,138 @@
+{
+  "styles": [
+    {
+      "id": "walzer",
+      "name": "Walzer",
+      "category": "Standard",
+      "bpm_min": 84,
+      "bpm_max": 96,
+      "time_signatures": [
+        { "numerator": 3, "denominator": 4 }
+      ],
+      "description": "Langsamer, ruhiger Tanz im 3/4-Takt."
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
+      "category": "Standard",
+      "bpm_min": 120,
+      "bpm_max": 136,
+      "time_signatures": [
+        { "numerator": 2, "denominator": 4 },
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Dramatischer Tanz mit scharfen Bewegungen."
+    },
+    {
+      "id": "foxtrott",
+      "name": "Foxtrott",
+      "category": "Standard",
+      "bpm_min": 112,
+      "bpm_max": 128,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Eleganter, fließender Tanz im 4/4-Takt."
+    },
+    {
+      "id": "quickstep",
+      "name": "Quickstep",
+      "category": "Standard",
+      "bpm_min": 192,
+      "bpm_max": 208,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Schneller, lebhafter Tanz mit Sprüngen und Drehungen."
+    },
+    {
+      "id": "cha-cha",
+      "name": "Cha-Cha-Cha",
+      "category": "Latein",
+      "bpm_min": 120,
+      "bpm_max": 128,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Lebhafter lateinamerikanischer Tanz mit charakteristischem Cha-Cha-Schritt."
+    },
+    {
+      "id": "rumba",
+      "name": "Rumba",
+      "category": "Latein",
+      "bpm_min": 104,
+      "bpm_max": 144,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Sinnlicher, langsamer lateinamerikanischer Tanz."
+    },
+    {
+      "id": "jive",
+      "name": "Jive",
+      "category": "Latein",
+      "bpm_min": 168,
+      "bpm_max": 184,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Sehr schneller, energiegeladener Tanz mit vielen Kicks."
+    },
+    {
+      "id": "samba",
+      "name": "Samba",
+      "category": "Latein",
+      "bpm_min": 96,
+      "bpm_max": 104,
+      "time_signatures": [
+        { "numerator": 2, "denominator": 4 },
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Brasilianischer Tanz mit charakteristischer Hüftbewegung."
+    },
+    {
+      "id": "salsa",
+      "name": "Salsa",
+      "category": "Latein",
+      "bpm_min": 150,
+      "bpm_max": 250,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Temperamentvoller lateinamerikanischer Tanz."
+    },
+    {
+      "id": "bachata",
+      "name": "Bachata",
+      "category": "Latein",
+      "bpm_min": 120,
+      "bpm_max": 140,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Romantischer Tanz aus der Dominikanischen Republik."
+    },
+    {
+      "id": "wiener-walzer",
+      "name": "Wiener Walzer",
+      "category": "Standard",
+      "bpm_min": 168,
+      "bpm_max": 184,
+      "time_signatures": [
+        { "numerator": 3, "denominator": 4 }
+      ],
+      "description": "Schneller, drehender Walzer."
+    },
+    {
+      "id": "slowfox",
+      "name": "Slowfox",
+      "category": "Standard",
+      "bpm_min": 112,
+      "bpm_max": 120,
+      "time_signatures": [
+        { "numerator": 4, "denominator": 4 }
+      ],
+      "description": "Langsamer Foxtrott, sehr elegant und kontrolliert."
+    }
+  ]
+}
