@@ -14,9 +14,10 @@ jobs:
         python-version: ["3.12"]
 
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Clone repository (SHA-256 compatible)
+        run: |
+          git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" \
+            "https://github.com/${{ github.repository }}.git" .
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
