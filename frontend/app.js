@@ -20,6 +20,9 @@
     }
 
     function confidenceBar(confidence) {
+        if (confidence === null || confidence === undefined) {
+            return "";
+        }
         const percent = Math.round(confidence * 100);
         return (
             '<div class="confidence-bar">' +
@@ -50,10 +53,13 @@
     }
 
     function showDetail(match) {
+        const bpmText = match.bpm !== null && match.bpm !== undefined
+            ? "<p><strong>BPM:</strong> " + match.bpm + "</p>"
+            : "";
         detailCard.innerHTML =
             "<h2>" + match.name + "</h2>" +
             "<p><strong>Kategorie:</strong> " + match.category + "</p>" +
-            "<p><strong>BPM:</strong> " + match.bpm + "</p>" +
+            bpmText +
             "<p><strong>Takt:</strong> " + match.time_signature + "</p>" +
             confidenceBar(match.confidence) +
             '<p class="match-reason">' + match.reason + "</p>";
@@ -107,7 +113,7 @@
                 style_id: s.id,
                 name: s.name,
                 category: s.category,
-                confidence: 1.0,
+                confidence: null,
                 bpm: null,
                 time_signature: s.time_signatures.map((ts) => ts.numerator + "/" + ts.denominator).join(", "),
                 reason: "Alle verfügbaren Tanzstile",
