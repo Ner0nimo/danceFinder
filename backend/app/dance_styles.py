@@ -25,6 +25,8 @@ class DanceStyle(BaseModel):
     category: str = Field(min_length=1)
     bpm_min: int = Field(ge=20, le=300)
     bpm_max: int = Field(ge=20, le=300)
+    ideal_bpm_min: int | None = Field(default=None, ge=20, le=300)
+    ideal_bpm_max: int | None = Field(default=None, ge=20, le=300)
     time_signatures: list[TimeSignature] = Field(min_length=1)
     description: str = ""
 
@@ -33,6 +35,29 @@ class DanceStyle(BaseModel):
     def bpm_max_must_be_gte_bpm_min(cls, v: int, info: Any) -> int:
         if "bpm_min" in info.data and v < info.data["bpm_min"]:
             raise ValueError("bpm_max must be >= bpm_min")
+        return v
+
+    @field_validator("ideal_bpm_max")
+    @classmethod
+    def ideal_bpm_max_must_be_gte_ideal_bpm_min(cls, v: int | None, info: Any) -> int | None:
+        if v is None:
+            return v
+        ideal_min = info.data.get("ideal_bpm_min")
+        if ideal_min is not None and v < ideal_min:
+            raise ValueError("ideal_bpm_max must be >= ideal_bpm_min")
+        return v
+
+    @field_validator("ideal_bpm_min", "ideal_bpm_max")
+    @classmethod
+    def ideal_bpm_must_be_within_acceptable_range(cls, v: int | None, info: Any) -> int | None:
+        if v is None:
+            return v
+        bpm_min = info.data.get("bpm_min")
+        bpm_max = info.data.get("bpm_max")
+        if bpm_min is not None and v < bpm_min:
+            raise ValueError("ideal_bpm must be >= bpm_min")
+        if bpm_max is not None and v > bpm_max:
+            raise ValueError("ideal_bpm must be <= bpm_max")
         return v
 
 
