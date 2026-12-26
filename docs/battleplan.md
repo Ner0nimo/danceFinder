@@ -31,15 +31,16 @@ Referenz: ballroom-music.net/dance-finder (funktioniert für den Nutzer nicht me
 
 ## Phase 1 – MVP (Woche 2–4)
 
-- [ ] Spotify **Client-Credentials-Flow** im Backend: App-Token via Client ID/Secret, serverseitig gecacht; kein Nutzer-Login nötig (Suche + Audio-Features). OAuth2 + PKCE erst in Phase 3 für Playlists
-- [ ] Suche nach Titel/Interpret via Spotify Web API
-- [ ] Track-Features ziehen: `tempo`, `time_signature`, `duration_ms` (Audio Features / Audio Analysis)
-- [ ] Tanz-Engine: regelbasierte Zuordnung BPM + Takt → Tanzstil(e) inkl. Konfidenz/Toleranz; Regeln kommen aus `shared/dance_styles/` (datengetrieben, testbar)
-- [ ] PWA: Manifest, Service Worker (Offline-Cache für App-Shell), installierbar, mobil optimiert
-- [ ] UI: Suchfeld → Ergebnisliste → Detailkarte „Tanz: X (BPM y, Takt z, Konfidenz)"
-- [ ] Tests: Unit-Tests für Zuordnungslogik (Grenzfälle BPM, ungewöhnliche Takte), API-Mocks für Spotify
+- [x] Tanz-Engine: regelbasierte Zuordnung BPM + Takt → Tanzstil(e) inkl. Konfidenz/Toleranz; Regeln kommen aus `shared/dance_styles/` (datengetrieben, testbar) — **erledigt in PR #2**
+- [ ] Musikinput gemäß [ADR-0001](adr/0001-music-input-ohne-spotify.md): Suche nach Titel/Interpret über **freie APIs** (iTunes Search und/oder Deezer, ohne Credentials)
+- [ ] Versionsauswahl: Suchergebnisse zeigen verschiedene Versionen (Original, Acoustic, Remix, …) zur Auswahl
+- [ ] BPM-Ermittlung: 30s-Preview herunterladen und **lokal mit librosa analysieren** (keine externe BPM-Webseite)
+- [ ] Taktart: Default 4/4, im UI umschaltbar
+- [ ] PWA: Manifest, Service Worker (Offline-Cache für App-Shell), installierbar, mobil optimiert — **Grundgerüst erledigt in PR #1**
+- [ ] UI: Suchfeld → Ergebnisliste → Versionsauswahl → Detailkarte „Tanz: X (BPM y, Takt z, Konfidenz)"
+- [ ] Tests: Unit-Tests für Zuordnungslogik (Grenzfälle BPM, ungewöhnliche Takte) — **erledigt in PR #2**; API-Mocks für Musik-APIs
 
-**Abnahmekriterium:** Nutzer kann sich mit Spotify anmelden, nach einem Song suchen und bekommt eine begründete Tanz-Zuordnung – als installierbare PWA.
+**Abnahmekriterium:** Nutzer kann nach Titel + Interpret suchen, eine Version auswählen und bekommt eine begründete Tanz-Zuordnung – als installierbare PWA, ohne Spotify-Credentials.
 
 ## Phase 2 – Lokales Audio-LLM (Woche 5–9)
 
@@ -72,6 +73,7 @@ Referenz: ballroom-music.net/dance-finder (funktioniert für den Nutzer nicht me
 
 ## Nächste konkrete Schritte
 
-1. Spotify-App im Developer-Dashboard registrieren (du erledigst das, ich brauche Client ID/Secret als Env-Vars).
-2. Phase-0-Gerüst aufsetzen (Backend + Frontend + Tanzstil-Daten).
-3. Erste Version der Tanz-Zuordnungslogik mit Tests.
+1. ~~Spotify-App registrieren~~ – **entfällt** gemäß [ADR-0001](adr/0001-music-input-ohne-spotify.md).
+2. ~~Phase-0-Gerüst aufsetzen~~ – **erledigt in PR #1**.
+3. ~~Tanz-Zuordnungslogik mit Tests~~ – **erledigt in PR #2**.
+4. Musikinput-Adapter implementieren: iTunes/Deezer-Suche + Preview-Download + librosa-BPM-Analyse (ADR-0001).
