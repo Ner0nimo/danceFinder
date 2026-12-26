@@ -19,16 +19,16 @@ Vor jeder Änderung an Code oder Dokumentation:
 |---|---|
 | Form | Web-App (PWA), installierbar, mobil nutzbar |
 | Backend | Python 3.12+, FastAPI, Uvicorn, Pydantic v2 |
-| Streaming-Dienste | MVP: nur Spotify (Pflicht) über die Spotify Web API im **Client-Credentials-Flow** (App-Token, keine Nutzer-Anmeldung nötig – Suche + Audio-Features). User-Login (OAuth2 + PKCE) erst in Phase 3 für Playlists/eigene Bibliothek. Weitere Dienste (Apple Music, YouTube Music, Tidal/Deezer) nur als optionale Adapter-Erweiterung |
+| Streaming-Dienste | MVP: Musikinput über **freie Such-APIs** (iTunes Search API und/oder Deezer API, ohne Authentifizierung) mit **lokaler BPM-Analyse** der 30s-Preview via `librosa`. Spotify ist **nicht Pflicht** – kann später als optionale Erweiterung ergänzt werden (OAuth2 + PKCE erst in Phase 3 für Playlists/eigene Bibliothek). Details: [ADR-0001](docs/adr/0001-music-input-ohne-spotify.md) |
 | Lokales LLM | Phase 2: kleines lokales Audio-Modell (~1–3B Parameter, z. B. via ollama/whisper.cpp). MVP nutzt regelbasierte BPM/Takt-Analyse |
 | Datenhaltung | SQLite für MVP, Schema so wählen, dass Postgres später möglich ist |
 | Sprache | Deutsch für Doku und user-facing Texte, Englisch für Code und Kommentare |
 
 ## Architekturprinzipien
 
-- **Backend ist autoritativ:** Alle Spotify-Calls, Tanz-Zuordnungen und Audio-Analysen laufen serverseitig. Das Frontend erhält nur fertige Ergebnisse.
+- **Backend ist autoritativ:** Alle Musik-API-Calls, Tanz-Zuordnungen und Audio-Analysen laufen serverseitig. Das Frontend erhält nur fertige Ergebnisse.
 - **Tanz-Wissen ist Daten, nicht Code:** Tanzstile, BPM-Bereiche und Takt-Regeln liegen versioniert in `shared/dance_styles/` (JSON/YAML), pflegbar ohne Code-Deploy.
-- **Pro Streaming-Dienst ein Adapter** mit einheitlichem Interface (`get_track_features(track_id) -> TrackFeatures`).
+- **Pro Musik-Quelle ein Adapter** mit einheitlichem Interface (`search_tracks(query) -> list[TrackCandidate]`, `get_track_features(track_id) -> TrackFeatures`).
 - **Lokales LLM austauschbar** hinter einem internen Backend-Interface, damit Modell/Anbieter ohne Frontend-Änderung wechselbar sind.
 - **Datenschutz:** Keine Audio-Rohdaten verlassen das Gerät; keine Drittanbieter-Skripte/Tracker (bewusst kein NoScript-Problem wie beim Vorgänger). Secrets nur via Umgebungsvariablen (`.env`, nicht committen; `.env.example` pflegen).
 
@@ -45,7 +45,7 @@ Vor jeder Änderung an Code oder Dokumentation:
 
 ### Fehlerbehandlung und Trust Boundaries
 
-- Spotify-Antworten, hochgeladene Audiodateien und Tanzstil-Daten als ungesicherte Eingaben behandeln; an den Grenzen validieren und strukturierte, actionable Fehler zurückgeben.
+- Antworten externer Musik-APIs (iTunes, Deezer, ggf. später Spotify), hochgeladene Audiodateien und Tanzstil-Daten als ungesicherte Eingaben behandeln; an den Grenzen validieren und strukturierte, actionable Fehler zurückgeben.
 - Fehlgeschlagene Operationen und Invarian violations niemals stillschweigend ignorieren; ununterstütztes Verhalten explizit markieren, keine täuschend „fertigen" Platzhalter.
 - Keine Tests schwächen, löschen oder überspringen, nur um eine Änderung passing zu bekommen.
 
